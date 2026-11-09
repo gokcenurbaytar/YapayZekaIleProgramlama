@@ -1,0 +1,14 @@
+{
+    "file": "samples/sql_injection.py",
+    "finding_count": 1,
+    "findings": [
+        {
+            "type": "SQL Injection",
+            "severity": "Kritik",
+            "evidence": "sorgu = \"SELECT * FROM urunler WHERE urun_adi = '\" + urun_adi + \"'\"",
+            "cause": "Kullanıcıdan alınan 'urun_adi' girdisinin, parametrik sorgu kullanılmadan doğrudan string birleştirme yöntemiyle SQL sorgusuna dahil edilmesi.",
+            "impact": "Saldırgan veritabanındaki tüm hassas verilere erişebilir, verileri değiştirebilir veya silebilir. Ayrıca veritabanı sunucusu üzerinde yetki yükseltme veya komut çalıştırma potansiyeli bulunur.",
+            "secure_code": "def urun_ara(urun_adi):\n    conn = sqlite3.connect(\"magaza.db\")\n    cursor = conn.cursor()\n    sorgu = \"SELECT * FROM urunler WHERE urun_adi = ?\"\n    cursor.execute(sorgu, (urun_adi,))\n    return cursor.fetchall()"
+        }
+    ]
+}
