@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #080711;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(138, 43, 226, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(0, 210, 255, 0.25) 0%, transparent 45%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(18, 15, 38, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6), 0 0 15px rgba(138, 43, 226, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+        }
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .card-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d2ff, #9d4edd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        .card-header p {
+            color: #a0a0c0;
+            font-size: 14px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #c0c0e0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus {
+            border-color: #00d2ff;
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            cursor: pointer;
+            color: #a0a0c0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            transition: color 0.3s;
+        }
+        .toggle-password:hover {
+            color: #00d2ff;
+        }
+        .toggle-password svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #7928ca, #00d2ff);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(121, 40, 202, 0.4);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.8), 0 0 35px rgba(121, 40, 202, 0.8);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+        .links-container {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+        .links-container a {
+            color: #00d2ff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .links-container a:hover {
+            color: #9d4edd;
+            text-decoration: underline;
+        }
+        .error-message {
+            color: #ff4d4d;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        .alert-box {
+            padding: 12px;
+            border-radius: 8px;
+            background: rgba(0, 210, 255, 0.1);
+            border: 1px solid #00d2ff;
+            color: #00d2ff;
+            font-size: 13px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card-header">
+            <h2>Hoş Geldiniz</h2>
+            <p>Hesabınıza erişmek için giriş yapın</p>
+        </div>
+
+        <div id="alertBox" class="alert-box"></div>
+
+        <form id="loginForm" novalidate>
+            <div class="form-group">
+                <label for="email">E-posta Adresi</label>
+                <div class="input-wrapper">
+                    <input type="email" id="email" class="form-control" placeholder="ornek@mail.com">
+                </div>
+                <div id="emailError" class="error-message">Lütfen geçerli bir e-posta adresi girin.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Şifre</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" class="form-control" placeholder="••••••••">
+                    <span class="toggle-password" onclick="togglePasswordVisibility('password', this)">
+                        <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                    </span>
+                </div>
+                <div id="passwordError" class="error-message">Şifre alanı boş bırakılamaz.</div>
+            </div>
+
+            <button type="submit" class="btn">Giriş Yap</button>
+
+            <div class="links-container">
+                <a href="forgot_password.html">Şifremi Unuttum</a>
+                <a href="signup.html">Hesap Oluştur</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function togglePasswordVisibility(inputId, toggleIcon) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                toggleIcon.style.color = "#00d2ff";
+            } else {
+                input.type = "password";
+                toggleIcon.style.color = "#a0a0c0";
+            }
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+            const alertBox = document.getElementById('alertBox');
+
+            let isValid = true;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailInput.value.trim() || !emailRegex.test(emailInput.value.trim())) {
+                emailError.style.display = 'block';
+                emailInput.style.borderColor = '#ff4d4d';
+                isValid = false;
+            } else {
+                emailError.style.display = 'none';
+                emailInput.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+            }
+
+            if (!passwordInput.value.trim()) {
+                passwordError.style.display = 'block';
+                passwordInput.style.borderColor = '#ff4d4d';
+                isValid = false;
+            } else {
+                passwordError.style.display = 'none';
+                passwordInput.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+            }
+
+            if (isValid) {
+                alertBox.innerText = "Giriş başarılı! Yönlendiriliyorsunuz...";
+                alertBox.style.display = "block";
+                setTimeout(() => {
+                    alertBox.style.display = "none";
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
