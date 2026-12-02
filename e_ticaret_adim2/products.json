@@ -1,0 +1,802 @@
+[
+  {
+    "id": 1,
+    "ad": "CyberGear NeonStrike Pro RGB Klavye",
+    "kategori": "Klavye",
+    "fiyat": 2499,
+    "eski_fiyat": 2999,
+    "stok": 12,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=NeonStrike+Pro",
+    "kisa_aciklama": "Optik anahtarlı, ultra hızlı mekanik oyuncu klavyesi.",
+    "ozellikler": [
+      "Optik-Mekanik Switchler",
+      "16.8 Milyon RGB Aydınlatma",
+      "Alüminyum Üst Kasa"
+    ]
+  },
+  {
+    "id": 2,
+    "ad": "CyberGear PulseViper Kablosuz Fare",
+    "kategori": "Fare",
+    "fiyat": 1799,
+    "eski_fiyat": 2199,
+    "stok": 3,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=PulseViper+Fare",
+    "kisa_aciklama": "26.000 DPI sensörlü ultra hafif kablosuz mouse.",
+    "ozellikler": [
+      "26K DPI Optik Sensör",
+      "63 Gram Ultra Hafif Gövde",
+      "70 Saat Pil Ömrü"
+    ]
+  },
+  {
+    "id": 3,
+    "ad": "CyberGear ShadowSound 7.1 Kulaklık",
+    "kategori": "Kulaklık",
+    "fiyat": 3199,
+    "eski_fiyat": 3799,
+    "stok": 8,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=ShadowSound+7.1",
+    "kisa_aciklama": "Spatial 3D ses destekli kablosuz kulak üstü oyuncu kulaklığı.",
+    "ozellikler": [
+      "7.1 Sanal Çevreleyen Ses",
+      "Gürültü Engelleyici Mikrofon",
+      "50mm Titanyum Sürücüler"
+    ]
+  },
+  {
+    "id": 4,
+    "ad": "CyberGear ApexVision 240Hz OLED Monitör",
+    "kategori": "Monitör",
+    "fiyat": 18499,
+    "eski_fiyat": 21999,
+    "stok": 2,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=ApexVision+OLED",
+    "kisa_aciklama": "0.03ms tepkime süreli 27 inç QHD OLED e-spor monitörü.",
+    "ozellikler": [
+      "240Hz Yenileme Hızı",
+      "0.03ms GtG Tepkime Süresi",
+      "QHD OLED Panel"
+    ]
+  },
+  {
+    "id": 5,
+    "ad": "CyberGear VocalX Studio Kondenser Mikrofon",
+    "kategori": "Mikrofon",
+    "fiyat": 2299,
+    "eski_fiyat": 2699,
+    "stok": 15,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=VocalX+Studio",
+    "kisa_aciklama": "Yayıncılar ve içerik üreticileri için profesyonel USB mikrofon.",
+    "ozellikler": [
+      "Kardioid Kutup Deseni",
+      "Dahili Pop Filtre",
+      "24-bit/96kHz Ses Kalitesi"
+    ]
+  },
+  {
+    "id": 6,
+    "ad": "CyberGear ChromaMat XXL RGB Mousepad",
+    "kategori": "Aksesuar",
+    "fiyat": 649,
+    "eski_fiyat": 799,
+    "stok": 25,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=ChromaMat+XXL",
+    "kisa_aciklama": "Su geçirmeyen, 90x40 cm neon RGB aydınlatmalı yüzey.",
+    "ozellikler": [
+      "900x400mm Ekstra Büyük Boy",
+      "Mikro Dokulu Kumaş Yüzey",
+      "Çok Bölgeli RGB Kenar Işıklandırma"
+    ]
+  },
+  {
+    "id": 7,
+    "ad": "CyberGear Phantom TKL Mekanik Klavye",
+    "kategori": "Klavye",
+    "fiyat": 1999,
+    "eski_fiyat": 2399,
+    "stok": 7,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Phantom+TKL",
+    "kisa_aciklama": "Num padsiz kompakt tasarım, sıcak takılabilir (Hot-Swappable) anahtarlar.",
+    "ozellikler": [
+      "Hot-Swap Switch Desteği",
+      "PBT Çift Enjeksiyon Tuş Kapakları",
+      "Çıkarılabilir Type-C Kablo"
+    ]
+  },
+  {
+    "id": 8,
+    "ad": "CyberGear HyperGlide Hafif Oyuncu Faresi",
+    "kategori": "Fare",
+    "fiyat": 1199,
+    "eski_fiyat": 1499,
+    "stok": 18,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=HyperGlide+Fare",
+    "kisa_aciklama": "Petek desenli ultra hafif gövde ve esnek Paracord kablo.",
+    "ozellikler": [
+      "58 Gram Petek Gövde",
+      "16.000 DPI PixArt Sensör",
+      "PTFE Kaydırıcı Ayaklar"
+    ]
+  },
+  {
+    "id": 9,
+    "ad": "CyberGear NovaWave Kablosuz Kulaklık",
+    "kategori": "Kulaklık",
+    "fiyat": 2599,
+    "eski_fiyat": 2999,
+    "stok": 4,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=NovaWave+Kulaklik",
+    "kisa_aciklama": "Düşük gecikmeli 2.4GHz bağlantı ve hafızalı köpük yastıklar.",
+    "ozellikler": [
+      "2.4GHz Ultra Düşük Gecikme",
+      "Hafızalı Sünger Kulak Pedleri",
+      "30 Saat Pil Ömrü"
+    ]
+  },
+  {
+    "id": 10,
+    "ad": "CyberGear Horizon Curved 165Hz Monitör",
+    "kategori": "Monitör",
+    "fiyat": 8999,
+    "eski_fiyat": 10499,
+    "stok": 6,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Horizon+Curved",
+    "kisa_aciklama": "1500R kavisli 32 inç VA ekran ile sürükleyici oyun deneyimi.",
+    "ozellikler": [
+      "1500R Kavisli Ekran",
+      "165Hz / 1ms MPRT",
+      "FreeSync & G-Sync Uyumlu"
+    ]
+  },
+  {
+    "id": 11,
+    "ad": "CyberGear StreamCast XLR Mikrofon",
+    "kategori": "Mikrofon",
+    "fiyat": 3499,
+    "eski_fiyat": 3999,
+    "stok": 9,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=StreamCast+XLR",
+    "kisa_aciklama": "Stüdyo kalitesinde ses kaydı sağlayan dinamik XLR yayın mikrofonu.",
+    "ozellikler": [
+      "Dinamik Mikrofon Kapsülü",
+      "XLR Profesyonel Bağlantı",
+      "Dahili Titreşim Önleyici"
+    ]
+  },
+  {
+    "id": 12,
+    "ad": "CyberGear FlexArm Mikrofon Standı",
+    "kategori": "Aksesuar",
+    "fiyat": 899,
+    "eski_fiyat": 1099,
+    "stok": 14,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=FlexArm+Stand",
+    "kisa_aciklama": "Gizli kablo kanallı ağır hizmet tipi ayarlanabilir masa standı.",
+    "ozellikler": [
+      "360 Derece Esnek Dönüş",
+      "Entegre Kablo Kanalı",
+      "1.5 kg Taşıma Kapasitesi"
+    ]
+  },
+  {
+    "id": 13,
+    "ad": "CyberGear CyberBoard 60 Mini Klavye",
+    "kategori": "Klavye",
+    "fiyat": 1699,
+    "eski_fiyat": 1999,
+    "stok": 1,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=CyberBoard+60",
+    "kisa_aciklama": "%60 form faktörlü ultra kompakt kablosuz mekanik klavye.",
+    "ozellikler": [
+      "%60 Kompakt Oyuncu Düzeni",
+      "Bluetooth 5.1 & 2.4G Dual Mod",
+      "Kişiselleştirilebilir RGB Efektleri"
+    ]
+  },
+  {
+    "id": 14,
+    "ad": "CyberGear CoreGrip Ergonomik Fare",
+    "kategori": "Fare",
+    "fiyat": 999,
+    "eski_fiyat": 1249,
+    "stok": 20,
+    "puan": 4.3,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=CoreGrip+Fare",
+    "kisa_aciklama": "Sağ el anatomisine uygun kauçuk yan tutuşlu kablolu mouse.",
+    "ozellikler": [
+      "Ergonomik Sağ El Tasarımı",
+      "12.000 DPI Optik Sensör",
+      "Kaymayı Önleyen Kauçuk Yan Yüzey"
+    ]
+  },
+  {
+    "id": 15,
+    "ad": "CyberGear Kinetic In-Ear Kulaklık",
+    "kategori": "Kulaklık",
+    "fiyat": 849,
+    "eski_fiyat": 999,
+    "stok": 11,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Kinetic+In-Ear",
+    "kisa_aciklama": "Çift sürücülü kulak içi mobil ve PC oyuncu kulaklığı.",
+    "ozellikler": [
+      "Çift Dinamik Ses Sürücüsü",
+      "Kablo Üstü Net Mikrofon",
+      "3.5mm L-Tipi Altın Uçlu Jak"
+    ]
+  },
+  {
+    "id": 16,
+    "ad": "CyberGear UltraWide 144Hz Monitör",
+    "kategori": "Monitör",
+    "fiyat": 14999,
+    "eski_fiyat": 17499,
+    "stok": 5,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=UltraWide+144Hz",
+    "kisa_aciklama": "34 inç 21:9 geniş ekran IPS panel sinematik oyun deneyimi.",
+    "ozellikler": [
+      "21:9 UWQHD IPS Ekran",
+      "144Hz Tazeleme Oranı",
+      "VESA DisplayHDR400"
+    ]
+  },
+  {
+    "id": 17,
+    "ad": "CyberGear MiniPod USB Yaka Mikrofonu",
+    "kategori": "Mikrofon",
+    "fiyat": 499,
+    "eski_fiyat": 649,
+    "stok": 30,
+    "puan": 4.2,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=MiniPod+Mikrofon",
+    "kisa_aciklama": "Tak-çalıştır özellikli omnidirectional yayın yaka mikrofonu.",
+    "ozellikler": [
+      "Omnidirectional Ses Algılama",
+      "2 Metre Örgülü Kablo",
+      "Gürültü Kesici Sünger Başlık"
+    ]
+  },
+  {
+    "id": 18,
+    "ad": "CyberGear Headset Stand & USB Hub",
+    "kategori": "Aksesuar",
+    "fiyat": 749,
+    "eski_fiyat": 899,
+    "stok": 16,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Kulaklik+Standi",
+    "kisa_aciklama": "3 portlu USB 3.0 hub içeren RGB ışıklı kulaklık standı.",
+    "ozellikler": [
+      "3 Portlu USB 3.0 Entegre Hub",
+      "Dinamik RGB Taban Aydınlatması",
+      "Ağır Kauçuk Destekli Taban"
+    ]
+  },
+  {
+    "id": 19,
+    "ad": "CyberGear TitanType Membran Klavye",
+    "kategori": "Klavye",
+    "fiyat": 799,
+    "eski_fiyat": 999,
+    "stok": 22,
+    "puan": 4.1,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=TitanType+Klavye",
+    "kisa_aciklama": "Sessiz mecha-membran tuşlar ve dökülmeye dayanıklı gövde.",
+    "ozellikler": [
+      "Sessiz Mecha-Membran Tuşlar",
+      "Sıvı Sıçramalarına Dayanıklı",
+      "Rainbow LED Arka Aydınlatma"
+    ]
+  },
+  {
+    "id": 20,
+    "ad": "CyberGear StealthSilent Sessiz Fare",
+    "kategori": "Fare",
+    "fiyat": 1399,
+    "eski_fiyat": 1699,
+    "stok": 10,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=StealthSilent+Fare",
+    "kisa_aciklama": "%90 daha az tık sesi çıkaran kablosuz sessiz oyuncu mouse.",
+    "ozellikler": [
+      "Ultra Sessiz Tıklama Switchleri",
+      "Bluetooth & 2.4GHz Çift Mod",
+      "İnce ve Taşınabilir Profil"
+    ]
+  },
+  {
+    "id": 21,
+    "ad": "CyberGear SoundPro Studio Kulaklık",
+    "kategori": "Kulaklık",
+    "fiyat": 4299,
+    "eski_fiyat": 4999,
+    "stok": 2,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=SoundPro+Studio",
+    "kisa_aciklama": "Hi-Res Audio sertifikalı açık arkalı referans stüdyo kulaklığı.",
+    "ozellikler": [
+      "Hi-Res Audio Sertifikası",
+      "Açık Arkalı Akustik Tasarım",
+      "Kadife Kadife Kulak Yastıkları"
+    ]
+  },
+  {
+    "id": 22,
+    "ad": "CyberGear FastFrame 360Hz Monitör",
+    "kategori": "Monitör",
+    "fiyat": 22999,
+    "eski_fiyat": 25999,
+    "stok": 3,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=FastFrame+360Hz",
+    "kisa_aciklama": "E-spor profesyonelleri için 360Hz FHD Fast-IPS rekabetçi monitör.",
+    "ozellikler": [
+      "360Hz Ultra Tazeleme Hızı",
+      "0.5ms GtG Tepkime Süresi",
+      "NVIDIA Reflex Gecikme Analizörü"
+    ]
+  },
+  {
+    "id": 23,
+    "ad": "CyberGear SoundShield Pop Filtre Seti",
+    "kategori": "Aksesuar",
+    "fiyat": 399,
+    "eski_fiyat": 499,
+    "stok": 40,
+    "puan": 4.3,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=SoundShield+Kit",
+    "kisa_aciklama": "Stüdyo mikrofonları için titreşim önleyici Shock Mount ve Pop Filtre.",
+    "ozellikler": [
+      "Çift Katmanlı Mesh Pop Filtre",
+      "Titreşim Emici Süspansiyon",
+      "Evrensel Vida Bağlantısı"
+    ]
+  },
+  {
+    "id": 24,
+    "ad": "CyberGear VoiceBar Hoparlör ve Mikrofon",
+    "kategori": "Aksesuar",
+    "fiyat": 1599,
+    "eski_fiyat": 1899,
+    "stok": 8,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=VoiceBar+Speaker",
+    "kisa_aciklama": "Monitör altı RGB soundbar ve dahili gürültü engelleyici mikrofon.",
+    "ozellikler": [
+      "Dahili Gürültü Önleyici Mikrofon",
+      "Bluetooth 5.3 & AUX Bağlantı",
+      "RGB Dinamik Işık Efektleri"
+    ]
+  },
+  {
+    "id": 25,
+    "ad": "CyberGear Broadcast Dynamic Mikrofon",
+    "kategori": "Mikrofon",
+    "fiyat": 2899,
+    "eski_fiyat": 3299,
+    "stok": 6,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Broadcast+Dynamic",
+    "kisa_aciklama": "USB ve XLR hibrit çıkışlı profesyonel podcast mikrofonu.",
+    "ozellikler": [
+      "USB & XLR Hibrit Bağlantı",
+      "Dokunmatik Sessize Alma Düğmesi",
+      "Dahili Gecikmesiz Kulaklık Çıkışı"
+    ]
+  },
+  {
+    "id": 26,
+    "ad": "CyberGear Chroma RGB Mekanik Klavye",
+    "kategori": "Klavye",
+    "fiyat": 2499.9,
+    "eski_fiyat": 2999.9,
+    "stok": 15,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=Chroma+RGB+Klavye",
+    "kisa_aciklama": "Ultra hızlı optik-mekanik anahtarlar ve 16.8 milyon renk RGB aydınlatma.",
+    "ozellikler": [
+      "Optik Mekanik Switch",
+      "Per-Key RGB Aydınlatma",
+      "Alüminyum Kasa"
+    ]
+  },
+  {
+    "id": 27,
+    "ad": "NeonPulse Wireless 26K DPI Gaming Mouse",
+    "kategori": "Fare",
+    "fiyat": 1899.0,
+    "eski_fiyat": 2299.0,
+    "stok": 3,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=NeonPulse+Mouse",
+    "kisa_aciklama": "Gecikmesiz 2.4GHz kablosuz bağlantı ve 59 gram ultra hafif gövde.",
+    "ozellikler": [
+      "26.000 DPI Optik Sensör",
+      "59g Ultra Hafif Tasarım",
+      "80 Saat Pil Ömrü"
+    ]
+  },
+  {
+    "id": 28,
+    "ad": "CyberVoid 7.1 Surround Gaming Headset",
+    "kategori": "Kulaklık",
+    "fiyat": 1750.0,
+    "eski_fiyat": 2100.0,
+    "stok": 8,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=CyberVoid+Headset",
+    "kisa_aciklama": "Sanal 7.1 uzamsal ses ve gürültü engelleyici mikrofon ile tam hakimiyet.",
+    "ozellikler": [
+      "50mm Neodimyum Sürücüler",
+      "Gürültü Engelleyici Mikrofon",
+      "Hafızalı Köpük Yastıklar"
+    ]
+  },
+  {
+    "id": 29,
+    "ad": "QuantumEdge 240Hz 0.5ms Curved Monitör",
+    "kategori": "Monitör",
+    "fiyat": 8999.0,
+    "eski_fiyat": 10499.0,
+    "stok": 4,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=QuantumEdge+Monitor",
+    "kisa_aciklama": "240Hz yenileme hızı ve 1500R kavis ile kusursuz akıcılık.",
+    "ozellikler": [
+      "27 inç QHD 240Hz",
+      "0.5ms Tepkime Süresi",
+      "HDR400 Destekli VA Panel"
+    ]
+  },
+  {
+    "id": 30,
+    "ad": "StreamX Studio Condenser Mikrofon",
+    "kategori": "Mikrofon",
+    "fiyat": 1450.0,
+    "eski_fiyat": 1799.0,
+    "stok": 12,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=StreamX+Mikrofon",
+    "kisa_aciklama": "Yayıncılar ve içerik üreticileri için kristal netliğinde ses kaydı.",
+    "ozellikler": [
+      "Kardioid Kutup Deseni",
+      "192kHz/24bit Örnekleme",
+      "Dahili Pop Filtre ve Şok Emici"
+    ]
+  },
+  {
+    "id": 31,
+    "ad": "NeonGlow RGB Oyuncu Mousepad XXL",
+    "kategori": "Aksesuar",
+    "fiyat": 499.0,
+    "eski_fiyat": 699.0,
+    "stok": 25,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=NeonGlow+Mousepad",
+    "kisa_aciklama": "Suya dayanıklı mikro dokulu yüzey ve 12 bölgeli dinamik RGB şerit.",
+    "ozellikler": [
+      "900x400x4mm Boyut",
+      "Mikro Dokulu Kumaş Yüzey",
+      "Kaymaz Kauçuk Taban"
+    ]
+  },
+  {
+    "id": 32,
+    "ad": "CyberBlade %60 Mini Kablosuz Klavye",
+    "kategori": "Klavye",
+    "fiyat": 1999.0,
+    "eski_fiyat": 2399.0,
+    "stok": 2,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=CyberBlade+60%",
+    "kisa_aciklama": "Kompakt %60 tasarım, Hot-swappable anahtarlar ve Tri-Mode bağlantı.",
+    "ozellikler": [
+      "Hot-Swap Mekanik Switch",
+      "Bluetooth / 2.4GHz / Type-C",
+      "PBT Double-Shot Keycaps"
+    ]
+  },
+  {
+    "id": 33,
+    "ad": "CyberGrip Ergonomik Kablosuz Fare",
+    "kategori": "Fare",
+    "fiyat": 1199.0,
+    "eski_fiyat": 1499.0,
+    "stok": 10,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=CyberGrip+Mouse",
+    "kisa_aciklama": "Uzun süreli oturumlar için tasarlanmış ergonomik yapı ve yüksek hassasiyet.",
+    "ozellikler": [
+      "16.000 DPI Sensör",
+      "Başparmak Destekli Tasarım",
+      "Sessiz Tıklama Anahtarları"
+    ]
+  },
+  {
+    "id": 34,
+    "ad": "PhantomBass ANC Oyuncu Kulaklığı",
+    "kategori": "Kulaklık",
+    "fiyat": 2899.0,
+    "eski_fiyat": 3499.0,
+    "stok": 6,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=PhantomBass+ANC",
+    "kisa_aciklama": "Aktif Gürültü Engelleme (ANC) teknolojisi ile dış dünyadan tamamen izole olun.",
+    "ozellikler": [
+      "Aktif Gürültü Engelleme (ANC)",
+      "Low Latency Oyuncu Modu",
+      "40 Saat Pil Ömrü"
+    ]
+  },
+  {
+    "id": 35,
+    "ad": "TitanScreen 34\" Ultrawide OLED Monitör",
+    "kategori": "Monitör",
+    "fiyat": 21999.0,
+    "eski_fiyat": 24999.0,
+    "stok": 2,
+    "puan": 5.0,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=TitanScreen+OLED",
+    "kisa_aciklama": "Sonsuz kontrast, gerçek siyahlar ve 175Hz OLED panelle büyüleyici görsel deneyim.",
+    "ozellikler": [
+      "34 inç UWQHD OLED Panel",
+      "175Hz Yenileme / 0.03ms GtG",
+      "DCI-P3 %99.3 Renk Gamı"
+    ]
+  },
+  {
+    "id": 36,
+    "ad": "VocalPro Profesyonel Mikrofon Kolu Seti",
+    "kategori": "Mikrofon",
+    "fiyat": 850.0,
+    "eski_fiyat": 1100.0,
+    "stok": 14,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=VocalPro+Arm+Set",
+    "kisa_aciklama": "Gizli kablo kanallarına sahip sessiz ve esnek yayıncı mikrofon kolu.",
+    "ozellikler": [
+      "360 Derece Dönüş",
+      "Entegre XLR/USB Kablo Kanalı",
+      "2 kg Taşıma Kapasitesi"
+    ]
+  },
+  {
+    "id": 37,
+    "ad": "CyberRest Jel Dolgulu Bilek Desteği",
+    "kategori": "Aksesuar",
+    "fiyat": 299.0,
+    "eski_fiyat": 399.0,
+    "stok": 30,
+    "puan": 4.3,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=CyberRest+Wristpad",
+    "kisa_aciklama": "Serinletici jel katmanı ile bilek zorlanmalarını önleyen ergonomik pad.",
+    "ozellikler": [
+      "Serinletici Jel Teknolojisi",
+      "Kaymaz Kauçuk Taban",
+      "Standart Klavye Uyumlu"
+    ]
+  },
+  {
+    "id": 38,
+    "ad": "NeonCable Sarılı Type-C Klavye Kablosu",
+    "kategori": "Aksesuar",
+    "fiyat": 399.0,
+    "eski_fiyat": 499.0,
+    "stok": 18,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=NeonCable+Coiled",
+    "kisa_aciklama": "Chroma renkli konnektörlü ve dayanıklı örgü sarmal Type-C kablo.",
+    "ozellikler": [
+      "Havacılık Tipi Aviator Konnektör",
+      "Çift Katmanlı Örgü Yapı",
+      "1.5 Metre Toplam Uzunluk"
+    ]
+  },
+  {
+    "id": 39,
+    "ad": "CyberApex Hall Effect Manyetik Klavye",
+    "kategori": "Klavye",
+    "fiyat": 4299.0,
+    "eski_fiyat": 4899.0,
+    "stok": 9,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=CyberApex+Magnetic",
+    "kisa_aciklama": "Ayarlanabilir aktivasyon mesafeli Rapid Trigger destekli manyetik anahtarlar.",
+    "ozellikler": [
+      "Hall Effect Manyetik Switch",
+      "0.1mm - 4.0mm Tetikleme Ayarı",
+      "Rapid Trigger Teknolojisi"
+    ]
+  },
+  {
+    "id": 40,
+    "ad": "UltraLight Honeycomb Gaming Mouse",
+    "kategori": "Fare",
+    "fiyat": 899.0,
+    "eski_fiyat": 1199.0,
+    "stok": 11,
+    "puan": 4.2,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=UltraLight+Mouse",
+    "kisa_aciklama": "Petek desenli ultra hafif tasarım ve esnek ultra-weave kablo.",
+    "ozellikler": [
+      "53 Gram Ağırlık",
+      "12.000 DPI Optik Sensör",
+      "PTFE Patenler"
+    ]
+  },
+  {
+    "id": 41,
+    "ad": "CyberPulse TWS Oyuncu Kulak İçi Kulaklık",
+    "kategori": "Kulaklık",
+    "fiyat": 1299.0,
+    "eski_fiyat": 1599.0,
+    "stok": 7,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=CyberPulse+TWS",
+    "kisa_aciklama": "45ms ultra düşük gecikmeli oyun modu ve RGB şarj kutusu.",
+    "ozellikler": [
+      "45ms Ultra Düşük Gecikme",
+      "Bluetooth 5.3",
+      "RGB Aydınlatmalı Kutusu"
+    ]
+  },
+  {
+    "id": 42,
+    "ad": "NovaVision 165Hz IPS Oyuncu Monitörü",
+    "kategori": "Monitör",
+    "fiyat": 4599.0,
+    "eski_fiyat": 5299.0,
+    "stok": 13,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=NovaVision+165Hz",
+    "kisa_aciklama": "Canlı IPS renkleri, 165Hz tazeleme hızı ve AMD FreeSync Premium desteği.",
+    "ozellikler": [
+      "24.5 inç FHD Fast-IPS",
+      "165Hz / 1ms MPRT",
+      "FreeSync & G-Sync Uyumlu"
+    ]
+  },
+  {
+    "id": 43,
+    "ad": "CyberCast USB Dinamik Yayıncı Mikrofonu",
+    "kategori": "Mikrofon",
+    "fiyat": 2199.0,
+    "eski_fiyat": 2599.0,
+    "stok": 5,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=CyberCast+USB",
+    "kisa_aciklama": "Arka plan gürültülerini yok eden dinamik kapsül ve dokunmatik sessize alma.",
+    "ozellikler": [
+      "Dinamik Kapsül Yapısı",
+      "Dokunmatik Mute Düğmesi",
+      "XLR ve USB Çift Çıkış"
+    ]
+  },
+  {
+    "id": 44,
+    "ad": "CyberTower RGB Kulaklık Standı & USB Hub",
+    "kategori": "Aksesuar",
+    "fiyat": 649.0,
+    "eski_fiyat": 799.0,
+    "stok": 20,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=CyberTower+Stand",
+    "kisa_aciklama": "7.1 ses kartı destekli, RGB aydınlatmalı 3 portlu USB 3.0 kulaklık standı.",
+    "ozellikler": [
+      "3x USB 3.0 Portu",
+      "3.5mm AUX / 7.1 DAC Ses Çıkışı",
+      "8 Farklı RGB Aydınlatma Modu"
+    ]
+  },
+  {
+    "id": 45,
+    "ad": "CyberType Silent Lineer Mekanik Klavye",
+    "kategori": "Klavye",
+    "fiyat": 3100.0,
+    "eski_fiyat": 3600.0,
+    "stok": 1,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=CyberType+Silent",
+    "kisa_aciklama": "Sessiz çalışma ortamı arayanlar için özel ses sönümleyici pedli klavye.",
+    "ozellikler": [
+      "Custom Silent Linear Switch",
+      "Gasket Mount İç Yapı",
+      "Çift Katmanlı Silikon Ses Yalıtımı"
+    ]
+  },
+  {
+    "id": 46,
+    "ad": "CyberPro Wireless Qi Şarjlı Oyun Faresi",
+    "kategori": "Fare",
+    "fiyat": 2350.0,
+    "eski_fiyat": 2799.0,
+    "stok": 16,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=CyberPro+Qi+Mouse",
+    "kisa_aciklama": "Kablosuz Qi şarj desteği ve değişebilir yan tuş panelleri.",
+    "ozellikler": [
+      "Qi Kablosuz Şarj Desteği",
+      "Modüler Yan Tuş Panelleri",
+      "20.000 DPI PAW3370 Sensör"
+    ]
+  },
+  {
+    "id": 47,
+    "ad": "ApexSound Hi-Fi Studio Oyuncu Kulaklığı",
+    "kategori": "Kulaklık",
+    "fiyat": 3499.0,
+    "eski_fiyat": 4199.0,
+    "stok": 9,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=ApexSound+HiFi",
+    "kisa_aciklama": "Açık kapsül tasarımı ile stüdyo kalitesinde geniş ses sahnesi.",
+    "ozellikler": [
+      "Open-Back Akustik Tasarım",
+      "Planar Magnetic Sürücüler",
+      "Çıkarılabilir Gümüş Kaplama Kablo"
+    ]
+  },
+  {
+    "id": 48,
+    "ad": "HyperView 4K 144Hz Mini-LED Monitör",
+    "kategori": "Monitör",
+    "fiyat": 17999.0,
+    "eski_fiyat": 19999.0,
+    "stok": 3,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=HyperView+MiniLED",
+    "kisa_aciklama": "1152 karartma bölgesi ve 1400 nit tepe parlaklık sunan Mini-LED teknolojisi.",
+    "ozellikler": [
+      "27 inç 4K UHD Mini-LED",
+      "144Hz / HDMI 2.1 Destekli",
+      "VESA DisplayHDR 1400"
+    ]
+  },
+  {
+    "id": 49,
+    "ad": "NanoStream Wireless Yaka Mikrofonu",
+    "kategori": "Mikrofon",
+    "fiyat": 1150.0,
+    "eski_fiyat": 1399.0,
+    "stok": 22,
+    "puan": 4.3,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=NanoStream+Mic",
+    "kisa_aciklama": "Mobil yayıncılar ve vloggerlar için tak-çalıştır kablosuz yaka mikrofonu.",
+    "ozellikler": [
+      "2.4GHz Dijital Kablosuz Aktarım",
+      "20 Metre Çekim Mesafesi",
+      "Dahili Yapay Zeka Gürültü Engelleme"
+    ]
+  },
+  {
+    "id": 50,
+    "ad": "CyberFan ARGB Kasa İçi Soğutma Fan Seti",
+    "kategori": "Aksesuar",
+    "fiyat": 799.0,
+    "eski_fiyat": 999.0,
+    "stok": 17,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4?text=CyberFan+3in1",
+    "kisa_aciklama": "Yüksek hava akışı ve kontrolcü destekli 3'lü ARGB fan kiti.",
+    "ozellikler": [
+      "3x 120mm PWM ARGB Fan",
+      "Sessiz Hidrolik Rulman",
+      "Uzaktan Kumanda ve Kontrolcü Dahil"
+    ]
+  }
+]

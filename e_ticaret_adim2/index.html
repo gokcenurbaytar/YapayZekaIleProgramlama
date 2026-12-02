@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberGear | Fütüristik Oyuncu Ekipmanları</title>
+  <style>
+    :root {
+      --bg-dark: #0a0a12;
+      --card-bg: #121224;
+      --accent-neon: #00f5d4;
+      --accent-purple: #7b2cbf;
+      --accent-pink: #f72585;
+      --text-main: #e0e0ff;
+      --text-muted: #94a3b8;
+      --border-color: #2a2a4a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(18, 18, 36, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand span {
+      color: var(--accent-neon);
+      text-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent-neon);
+      text-shadow: 0 0 8px rgba(0, 245, 212, 0.6);
+    }
+
+    .cart-btn {
+      position: relative;
+      background: linear-gradient(45deg, var(--accent-purple), var(--accent-pink));
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      color: white !important;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cart-badge {
+      background: var(--accent-neon);
+      color: #000;
+      font-weight: bold;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 5rem 2rem;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(123, 44, 191, 0.2) 0%, rgba(10, 10, 18, 0) 70%);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #fff, var(--accent-neon));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-btn {
+      background: transparent;
+      color: var(--accent-neon);
+      border: 2px solid var(--accent-neon);
+      padding: 0.8rem 2rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(0, 245, 212, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .hero-btn:hover {
+      background: var(--accent-neon);
+      color: #000;
+      box-shadow: 0 0 25px rgba(0, 245, 212, 0.8);
+    }
+
+    /* MAIN CONTENT */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      flex: 1;
+    }
+
+    .controls-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: white;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-neon);
+      box-shadow: 0 0 10px rgba(0, 245, 212, 0.3);
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-purple);
+      border-color: var(--accent-purple);
+      color: white;
+    }
+
+    /* PRODUCTS GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-neon);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge-discount {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--accent-pink);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .badge-stock {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 0, 0, 0.8);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .card-body {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-category {
+      font-size: 0.8rem;
+      color: var(--accent-neon);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .current-price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .old-price {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-detail, .btn-add {
+      flex: 1;
+      padding: 0.6rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: background 0.2s ease;
+    }
+
+    .btn-detail {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-detail:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-add {
+      background: var(--accent-neon);
+      color: #000;
+    }
+
+    .btn-add:hover {
+      background: #00d2b4;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--card-bg);
+      border-top: 1px solid var(--border-color);
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; gap: 1rem; }
+      .nav-links { width: 100%; justify-content: center; }
+      .hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="brand">CYBER<span>GEAR</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Ana Sayfa</a></li>
+      <li><a href="contact.html">İletişim</a></li>
+      <li>
+        <a href="#" class="cart-btn">
+          <span>Sepetim</span>
+          <span class="cart-badge" id="sepet-sayac">0</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1>GELECEĞİN EKİPMANLARI</h1>
+    <p>Oyun dünyasında sınırları zorlayan yüksek performanslı neon fütüristik oyuncu donanımları.</p>
+    <button class="hero-btn" onclick="document.getElementById('urunler-section').scrollIntoView({behavior: 'smooth'})">ÜRÜNLERİ KEŞFET</button>
+  </section>
+
+  <div class="container" id="urunler-section">
+    <div class="controls-panel">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Ürün adı ile ara...">
+      </div>
+      <div class="filters" id="filter-container">
+        <!-- Dynamic filters -->
+      </div>
+    </div>
+
+    <div class="grid" id="products-grid">
+      <!-- Dynamic products -->
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 CyberGear Tech & Gaming Inc. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script>
+    let productsData = [];
+    let activeCategory = 'Tümü';
+
+    function getCart() {
+      return parseInt(localStorage.getItem('cybergear_cart_total')) || 0;
+    }
+
+    function updateCartBadge() {
+      document.getElementById('sepet-sayac').innerText = getCart();
+    }
+
+    function addToCart(qty = 1) {
+      let current = getCart();
+      let updated = current + qty;
+      localStorage.setItem('cybergear_cart_total', updated);
+      updateCartBadge();
+    }
+
+    async function loadProducts() {
+      try {
+        const response = await fetch('products.json');
+        productsData = await response.json();
+        renderFilters();
+        renderProducts();
+      } catch (error) {
+        console.error('JSON yüklenirken hata oluştu:', error);
+      }
+    }
+
+    function renderFilters() {
+      const filterContainer = document.getElementById('filter-container');
+      const categories = ['Tümü', ...new Set(productsData.map(p => p.kategori))];
+      
+      filterContainer.innerHTML = categories.map(cat => `
+        <button class="filter-btn ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>
+      `).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const searchKeyword = document.getElementById('search-input').value.toLowerCase();
+
+      const filtered = productsData.filter(p => {
+        const matchesCategory = activeCategory === 'Tümü' || p.kategori === activeCategory;
+        const matchesSearch = p.ad.toLowerCase().includes(searchKeyword);
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">Aradığınız kriterlere uygun ürün bulunamadı.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const discountPct = Math.round(((p.eski_fiyat - p.fiyat) / p.eski_fiyat) * 100);
+        const lowStockBadge = p.stok < 5 ? `<span class="badge-stock">Son ${p.stok} ürün!</span>` : '';
+
+        return `
+          <div class="card">
+            <div class="card-img-wrap">
+              <img src="${p.gorsel}" alt="${p.ad}">
+              <span class="badge-discount">-%${discountPct}</span>
+              ${lowStockBadge}
+            </div>
+            <div class="card-body">
+              <span class="card-category">${p.kategori}</span>
+              <h3 class="card-title">${p.ad}</h3>
+              <p class="card-desc">${p.kisa_aciklama}</p>
+              <div class="price-wrap">
+                <span class="current-price">${p.fiyat.toLocaleString('tr-TR')} ₺</span>
+                <span class="old-price">${p.eski_fiyat.toLocaleString('tr-TR')} ₺</span>
+              </div>
+              <div class="card-actions">
+                <a href="product.html?id=${p.id}" class="btn-detail">Detaylar</a>
+                <button class="btn-add" onclick="addToCart(1)">Sepete Ekle</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('search-input').addEventListener('input', renderProducts);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCartBadge();
+      loadProducts();
+    });
+  </script>
+</body>
+</html>

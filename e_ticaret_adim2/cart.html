@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberGear - Sepetim</title>
+  <style>
+    :root {
+      --bg-dark: #0a0a12;
+      --card-bg: #121224;
+      --accent-neon: #00f5d4;
+      --accent-purple: #7b2cbf;
+      --accent-pink: #f72585;
+      --text-main: #e0e0ff;
+      --text-muted: #94a3b8;
+      --border-color: #2a2a4a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(18, 18, 36, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand span {
+      color: var(--accent-neon);
+      text-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent-neon);
+      text-shadow: 0 0 8px rgba(0, 245, 212, 0.6);
+    }
+
+    .cart-btn {
+      position: relative;
+      background: linear-gradient(45deg, var(--accent-purple), var(--accent-pink));
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      color: white !important;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cart-badge {
+      background: var(--accent-neon);
+      color: #000;
+      font-weight: bold;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    /* CONTAINER & CART LAYOUT */
+    .container {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+      width: 100%;
+    }
+
+    h1.page-title {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0, 245, 212, 0.3);
+    }
+
+    .cart-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .cart-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* CART TABLE SECTION */
+    .cart-table-wrapper {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .cart-table th {
+      background: rgba(0,0,0,0.2);
+      padding: 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .cart-table td {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    .cart-item-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      width: fit-content;
+      padding: 0.2rem;
+    }
+
+    .quantity-controls button {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      width: 25px;
+      height: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+
+    .quantity-controls button:hover {
+      color: var(--accent-neon);
+    }
+
+    .quantity-controls span {
+      padding: 0 0.5rem;
+      font-weight: bold;
+    }
+
+    .delete-btn {
+      background: rgba(247, 37, 133, 0.1);
+      border: 1px solid var(--accent-pink);
+      color: var(--accent-pink);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .delete-btn:hover {
+      background: var(--accent-pink);
+      color: white;
+    }
+
+    /* EMPTY CART */
+    .empty-cart {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+    }
+
+    .empty-cart h2 {
+      margin-bottom: 1rem;
+      font-size: 1.8rem;
+    }
+
+    .empty-cart p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(45deg, var(--accent-neon), var(--accent-purple));
+      color: #000;
+      font-weight: bold;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: opacity 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 15px rgba(0, 245, 212, 0.3);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      box-shadow: 0 0 20px rgba(0, 245, 212, 0.6);
+    }
+
+    /* ORDER SUMMARY */
+    .summary-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      height: fit-content;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    .summary-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.8rem;
+    }
+
+    .coupon-group {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .coupon-group input {
+      flex: 1;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-color);
+      padding: 0.6rem;
+      border-radius: 6px;
+      color: white;
+      outline: none;
+    }
+
+    .coupon-group input:focus {
+      border-color: var(--accent-neon);
+    }
+
+    .coupon-group button {
+      background: var(--accent-purple);
+      color: white;
+      border: none;
+      padding: 0 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .coupon-group button:hover {
+      background: #6a1b9a;
+    }
+
+    .coupon-message {
+      font-size: 0.85rem;
+      margin-top: -1rem;
+      margin-bottom: 1rem;
+    }
+
+    .coupon-message.error {
+      color: var(--accent-pink);
+    }
+
+    .coupon-message.success {
+      color: var(--accent-neon);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+    }
+
+    .summary-row.total {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--text-main);
+      border-top: 1px solid var(--border-color);
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+
+    .summary-row.total span:last-child {
+      color: var(--accent-neon);
+    }
+
+    .checkout-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(45deg, var(--accent-neon), var(--accent-purple));
+      color: #000;
+      font-weight: bold;
+      padding: 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 1.5rem;
+      box-shadow: 0 0 15px rgba(0, 245, 212, 0.3);
+      transition: all 0.3s;
+    }
+
+    .checkout-btn:hover {
+      box-shadow: 0 0 25px rgba(0, 245, 212, 0.6);
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--card-bg);
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="brand">CYBER<span>GEAR</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="contact.html">İletişim</a></li>
+      <li>
+        <a href="cart.html" class="cart-btn active">
+          <span>Sepetim</span>
+          <span class="cart-badge" id="sepet-sayac">0</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1 class="page-title">Alışveriş Sepeti</h1>
+    
+    <div id="sepet-icerik-alani">
+      <!-- Dinamik içerik buraya yüklenecek -->
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 CyberGear Tech & Gaming Inc. Tüm hakları saklıdır.</p>
+  </footer>
+
+<script src="app.js"></script>
+  <script>
+    let aktifKupon = null;
+    let kuponHataMesaji = '';
+    let kuponBasariMesaji = '';
+
+    window.onSepetGuncellendi = function() {
+      const sepetAlani = document.getElementById('sepet-icerik-alani');
+      const sepet = typeof window.sepetiGetir === 'function'
+        ? window.sepetiGetir()
+        : (JSON.parse(localStorage.getItem('eticaret_sepet')) || []);
+
+      if (sepet.length === 0) {
+        aktifKupon = null;
+        sepetAlani.innerHTML = `
+          <div class="empty-cart">
+            <h2>Sepetiniz şu an boş</h2>
+            <p>CyberGear evreninde keşfedilmeyi bekleyen harika donanımlar seni bekliyor.</p>
+            <a href="index.html" class="btn-primary">Alışverişe Dön</a>
+          </div>
+        `;
+        return;
+      }
+
+      let araToplam = sepet.reduce((toplam, urun) => toplam + (Number(urun.fiyat) * (Number(urun.adet) || 1)), 0);
+
+      let indirimTutari = 0;
+      if (aktifKupon) {
+        if (aktifKupon.kod === 'OGRENCI20') {
+          indirimTutari = araToplam * 0.20;
+        } else if (aktifKupon.kod === 'HOSGELDIN100') {
+          indirimTutari = Math.min(100, araToplam);
+        }
+      }
+
+      const indirimliAraToplam = Math.max(0, araToplam - indirimTutari);
+      const kargoUcreti = indirimliAraToplam > 1500 ? 0 : 75;
+      const kdvTutari = indirimliAraToplam * 0.20;
+      const genelToplam = indirimliAraToplam + kargoUcreti + kdvTutari;
+
+      let html = `
+        <div class="cart-grid">
+          <div class="cart-table-wrapper">
+            <table class="cart-table">
+              <thead>
+                <tr>
+                  <th>Ürün</th>
+                  <th>Ad</th>
+                  <th>Birim Fiyat</th>
+                  <th>Adet</th>
+                  <th>Toplam</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody>
+      `;
+
+      sepet.forEach((urun) => {
+        const satirToplam = Number(urun.fiyat) * (Number(urun.adet) || 1);
+        html += `
+          <tr>
+            <td><img src="${urun.gorsel || 'https://placehold.co/60x60/1a1a2e/00f5d4?text=CG'}" alt="${urun.ad}" class="cart-item-img"></td>
+            <td><strong>${urun.ad}</strong></td>
+            <td>${Number(urun.fiyat).toLocaleString('tr-TR')} TL</td>
+            <td>
+              <div class="quantity-controls">
+                <button onclick="adetDegistir(${urun.id}, -1)">-</button>
+                <span>${urun.adet || 1}</span>
+                <button onclick="adetDegistir(${urun.id}, 1)">+</button>
+              </div>
+            </td>
+            <td><strong>${satirToplam.toLocaleString('tr-TR')} TL</strong></td>
+            <td>
+              <button class="delete-btn" onclick="urunuSil(${urun.id})">Sil</button>
+            </td>
+          </tr>
+        `;
+      });
+
+      html += `
+              </tbody>
+            </table>
+          </div>
+
+          <div class="summary-card">
+            <h3>Sipariş Özeti</h3>
+            
+            <div class="coupon-group">
+              <input type="text" id="kupon-input" placeholder="Kupon Kodu" value="${aktifKupon ? aktifKupon.kod : ''}">
+              <button onclick="kuponUygula()">Uygula</button>
+            </div>
+            ${kuponHataMesaji ? `<div class="coupon-message error">${kuponHataMesaji}</div>` : ''}
+            ${kuponBasariMesaji ? `<div class="coupon-message success">${kuponBasariMesaji}</div>` : ''}
+
+            <div class="summary-row">
+              <span>Ara Toplam</span>
+              <span>${araToplam.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} TL</span>
+            </div>
+            ${aktifKupon ? `
+            <div class="summary-row" style="color: var(--accent-neon);">
+              <span>İndirim (${aktifKupon.kod})</span>
+              <span>-${indirimTutari.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} TL</span>
+            </div>` : ''}
+            <div class="summary-row">
+              <span>Kargo Ücreti</span>
+              <span>${kargoUcreti === 0 ? 'Ücretsiz' : kargoUcreti.toLocaleString('tr-TR') + ' TL'}</span>
+            </div>
+            <div class="summary-row">
+              <span>KDV (%20)</span>
+              <span>${kdvTutari.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} TL</span>
+            </div>
+            <div class="summary-row total">
+              <span>Genel Toplam</span>
+              <span>${genelToplam.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} TL</span>
+            </div>
+
+            <a href="checkout.html" class="checkout-btn">Ödemeye Geç</a>
+          </div>
+        </div>
+      `;
+
+      sepetAlani.innerHTML = html;
+    };
+
+    function kuponUygula() {
+      const inputVal = document.getElementById('kupon-input').value.trim().toUpperCase();
+      kuponHataMesaji = '';
+      kuponBasariMesaji = '';
+
+      if (inputVal === 'OGRENCI20') {
+        aktifKupon = { kod: 'OGRENCI20', tip: 'oran', deger: 0.20 };
+        kuponBasariMesaji = '%20 öğrenci indirimi uygulandı!';
+      } else if (inputVal === 'HOSGELDIN100') {
+        aktifKupon = { kod: 'HOSGELDIN100', tip: 'tutar', deger: 100 };
+        kuponBasariMesaji = '100 TL hoş geldin indirimi uygulandı!';
+      } else {
+        aktifKupon = null;
+        kuponHataMesaji = 'Geçersiz kupon kodu!';
+      }
+
+      window.onSepetGuncellendi();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      window.onSepetGuncellendi();
+    });
+  </script>
+</body>
+</html>

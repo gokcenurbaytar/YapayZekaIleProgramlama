@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberGear - Ödeme</title>
+<style>
+    :root {
+      --bg-dark: #0a0a12;
+      --card-bg: #121224;
+      --accent-neon: #00f5d4;
+      --accent-purple: #7b2cbf;
+      --accent-pink: #f72585;
+      --text-main: #e0e0ff;
+      --text-muted: #94a3b8;
+      --border-color: #2a2a4a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(18, 18, 36, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand span {
+      color: var(--accent-neon);
+      text-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent-neon);
+      text-shadow: 0 0 8px rgba(0, 245, 212, 0.6);
+    }
+
+    .cart-btn {
+      position: relative;
+      background: linear-gradient(45deg, var(--accent-purple), var(--accent-pink));
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      color: white !important;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cart-badge {
+      background: var(--accent-neon);
+      color: #000;
+      font-weight: bold;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    /* CHECKOUT LAYOUT */
+    .checkout-container {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      flex: 1;
+      width: 100%;
+    }
+
+    .checkout-section {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    .checkout-section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent-neon);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: var(--text-main);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--accent-neon);
+      box-shadow: 0 0 8px rgba(0, 245, 212, 0.2);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* VIRTUAL CREDIT CARD 3D */
+    .credit-card-container {
+      perspective: 1000px;
+      width: 100%;
+      height: 200px;
+      margin-bottom: 2rem;
+    }
+
+    .credit-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+
+    .credit-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .card-front {
+      background: linear-gradient(135deg, #2b1055, #7b2cbf, #f72585);
+    }
+
+    .card-back {
+      background: linear-gradient(135deg, #121224, #2a2a4a);
+      transform: rotateY(180deg);
+    }
+
+    .card-chip {
+      width: 45px;
+      height: 35px;
+      background: linear-gradient(135deg, #ffe066, #f59f00);
+      border-radius: 5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-number {
+      font-size: 1.3rem;
+      letter-spacing: 3px;
+      font-family: monospace;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .card-info {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .card-holder, .card-expires {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-label {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .card-value {
+      font-size: 0.9rem;
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+
+    .magnetic-stripe {
+      width: 100%;
+      height: 40px;
+      background: #000;
+      margin-top: 1rem;
+      margin-left: -1.5rem;
+      width: calc(100% + 3rem);
+    }
+
+    .signature-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .signature-strip {
+      background: #fff;
+      color: #000;
+      padding: 5px 10px;
+      font-family: monospace;
+      font-weight: bold;
+      border-radius: 4px;
+      letter-spacing: 2px;
+      flex: 1;
+      text-align: right;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(45deg, var(--accent-neon), var(--accent-purple));
+      color: #000;
+      font-weight: bold;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: opacity 0.3s, transform 0.2s;
+      letter-spacing: 1px;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    /* ORDER SUMMARY MODAL / RECEIPT */
+    .receipt-container {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--accent-neon);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(0, 245, 212, 0.2);
+    }
+
+    .receipt-container h2 {
+      color: var(--accent-neon);
+      margin-bottom: 1rem;
+    }
+
+    .receipt-details {
+      margin: 1.5rem 0;
+      text-align: left;
+      background: var(--bg-dark);
+      padding: 1rem;
+      border-radius: 6px;
+      font-family: monospace;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--card-bg);
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    @media (max-width: 768px) {
+      .checkout-container {
+        grid-template-columns: 1fr;
+      }
+    }
+</style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="brand">CYBER<span>GEAR</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="contact.html">İletişim</a></li>
+      <li>
+        <a href="cart.html" class="cart-btn">
+          <span>Sepetim</span>
+          <span class="cart-badge" id="sepet-sayac">0</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="checkout-container">
+    <!-- SOL: TESLİMAT VE ÖDEME FORMU -->
+    <div class="checkout-section" id="form-section">
+      <h2>Güvenli Ödeme & Teslimat</h2>
+      <form id="checkout-form">
+        <div class="form-group">
+          <label for="fullname">Ad Soyad</label>
+          <input type="text" id="fullname" required placeholder="John Doe">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Telefon (05 ile başlayan)</label>
+          <input type="tel" id="phone" required placeholder="05XXXXXXXXX" maxlength="11">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="city">İl</label>
+            <input type="text" id="city" required placeholder="İstanbul">
+          </div>
+          <div class="form-group">
+            <label for="district">İlçe</label>
+            <input type="text" id="district" required placeholder="Kadıköy">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Açık Adres</label>
+          <textarea id="address" rows="3" required placeholder="Mahalle, Cadde, Sokak, No..."></textarea>
+        </div>
+
+        <h2 style="margin-top: 2rem;">Ödeme Bilgileri</h2>
+
+        <!-- 3D KREDİ KARTI -->
+        <div class="credit-card-container">
+          <div class="credit-card" id="credit-card">
+            <div class="card-face card-front">
+              <div>
+                <div class="card-chip"></div>
+              </div>
+              <div class="card-number" id="preview-number">#### #### #### ####</div>
+              <div class="card-info">
+                <div class="card-holder">
+                  <span class="card-label">Kart Sahibi</span>
+                  <span class="card-value" id="preview-holder">AD SOYAD</span>
+                </div>
+                <div class="card-expires">
+                  <span class="card-label">Son Kul.</span>
+                  <span class="card-value" id="preview-expiry">MM/YY</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-face card-back">
+              <div class="magnetic-stripe"></div>
+              <div class="signature-container">
+                <span class="card-label" style="color:#fff;">CVV</span>
+                <div class="signature-strip" id="preview-cvv">###</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="card-num-input">Kart Numarası</label>
+          <input type="text" id="card-num-input" maxlength="19" required placeholder="1234 5678 9012 3456">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="card-holder-input">Kart Üzerindeki İsim</label>
+            <input type="text" id="card-holder-input" required placeholder="JOHN DOE">
+          </div>
+          <div class="form-group">
+            <label for="card-expiry-input">Son Kullanma Tarihi</label>
+            <input type="text" id="card-expiry-input" maxlength="5" required placeholder="MM/YY">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="card-cvv-input">CVV</label>
+          <input type="password" id="card-cvv-input" maxlength="3" required placeholder="123">
+        </div>
+
+        <button type="submit" class="btn-submit">Siparişi Onayla</button>
+      </form>
+    </div>
+
+    <!-- SAĞ: SİPARİŞ ÖZETİ VEYA FİŞ -->
+    <div class="checkout-section">
+      <h2>Sipariş Özeti</h2>
+      <div id="order-summary-box">
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">Sepetinizdeki ürünler ve toplam tutar ödeme adımından sonra işlenecektir.</p>
+        <div style="display: flex; justify-content:space-between; margin-bottom: 0.5rem;">
+          <span>Ara Toplam:</span>
+          <span>₺24.500,00</span>
+        </div>
+        <div style="display: flex; justify-content:space-between; margin-bottom: 0.5rem;">
+          <span>Kargo:</span>
+          <span style="color: var(--accent-neon);">Ücretsiz</span>
+        </div>
+        <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 1rem 0;">
+        <div style="display: flex; justify-content:space-between; font-size: 1.2rem; font-weight: bold;">
+          <span>Toplam:</span>
+          <span style="color: var(--accent-neon);">₺24.500,00</span>
+        </div>
+      </div>
+
+      <!-- SİPARİŞ BAŞARILI FİŞİ -->
+      <div class="receipt-container" id="receipt-container">
+        <h2>Sipariş Başarıyla Alındı!</h2>
+        <p>CyberGear ailesini seçtiğiniz için teşekkür ederiz. Ekipmanlarınız hazırlanıyor.</p>
+        <div class="receipt-details" id="receipt-details">
+          <!-- JS ile doldurulacak -->
+        </div>
+        <button class="btn-submit" onclick="window.location.href='index.html'">Ana Sayfaya Dön</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 CyberGear Tech & Gaming Inc. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script>
+    // Canlı Kredi Kartı Önizleme ve Flip Mantığı
+    const creditCard = document.getElementById('credit-card');
+    const cardNumInput = document.getElementById('card-num-input');
+    const cardHolderInput = document.getElementById('card-holder-input');
+    const cardExpiryInput = document.getElementById('card-expiry-input');
+    const cardCvvInput = document.getElementById('card-cvv-input');
+
+    const previewNumber = document.getElementById('preview-number');
+    const previewHolder = document.getElementById('preview-holder');
+    const previewExpiry = document.getElementById('preview-expiry');
+    const previewCvv = document.getElementById('preview-cvv');
+
+    cardNumInput.addEventListener('input', (e) => {
+      let val = e.target.value.replace(/\D/g, '').substring(0, 16);
+      let formatted = val.match(/.{1,4}/g)?.join(' ') || '#### #### #### ####';
+      previewNumber.textContent = formatted;
+      e.target.value = formatted;
+    });
+
+    cardHolderInput.addEventListener('input', (e) => {
+      previewHolder.textContent = e.target.value.toUpperCase() || 'AD SOYAD';
+    });
+
+    cardExpiryInput.addEventListener('input', (e) => {
+      let val = e.target.value.replace(/\D/g, '').substring(0, 4);
+      if (val.length >= 2) {
+        val = val.substring(0, 2) + '/' + val.substring(2);
+      }
+      previewExpiry.textContent = val || 'MM/YY';
+      e.target.value = val;
+    });
+
+    cardCvvInput.addEventListener('focus', () => {
+      creditCard.classList.add('flipped');
+    });
+
+    cardCvvInput.addEventListener('blur', () => {
+      creditCard.classList.remove('flipped');
+    });
+
+    cardCvvInput.addEventListener('input', (e) => {
+      previewCvv.textContent = e.target.value.replace(/\D/g, '').substring(0, 3) || '###';
+    });
+
+    // Sepet Temizleme Fonksiyonu
+    function sepetiTemizle() {
+      localStorage.removeItem('sepet');
+      const sayac = document.getElementById('sepet-sayac');
+      if(sayac) sayac.textContent = '0';
+    }
+
+    // Form Doğrulama ve Onay
+    const checkoutForm = document.getElementById('checkout-form');
+    const formSection = document.getElementById('form-section');
+    const orderSummaryBox = document.getElementById('order-summary-box');
+    const receiptContainer = document.getElementById('receipt-container');
+    const receiptDetails = document.getElementById('receipt-details');
+
+    checkoutForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Telefon Numarası Doğrulama (05 ile başlayan 10-11 hane)
+      const phoneInput = document.getElementById('phone').value.trim();
+      const phoneRegex = /^05\d{9}$/;
+      if (!phoneRegex.test(phoneInput)) {
+        alert('Lütfen geçerli bir telefon numarası giriniz (05 ile başlayan 11 haneli, örn: 05554443322)');
+        return;
+      }
+
+      // Sepeti Temizle
+      sepetiTemizle();
+
+      // Rastgele Sipariş Numarası Üretme
+      const randomOrderNo = '#SP-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+      const fullname = document.getElementById('fullname').value;
+      const address = document.getElementById('address').value;
+      const city = document.getElementById('city').value;
+      const district = document.getElementById('district').value;
+
+      // Fiş Detaylarını Gösterme
+      receiptDetails.innerHTML = `
+        Sipariş No: <strong>${randomOrderNo}</strong><br>
+        Alıcı: ${fullname}<br>
+        Telefon: ${phoneInput}<br>
+        Teslimat Adresi: ${address} / ${district} / ${city}<br>
+        Ödenen Tutar: ₺24.500,00<br>
+        Durum: Onaylandı / Hazırlanıyor
+      `;
+
+      // Arayüzü Güncelle
+      formSection.style.display = 'none';
+      orderSummaryBox.style.display = 'none';
+      receiptContainer.style.display = 'block';
+    });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
